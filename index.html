@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fa367f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="DJ Wilmer Radio - Escucha en vivo la mejor música romántica y en español. PWA para móvil y PC.">
+  <meta name="keywords" content="radio, online, en vivo, DJ Wilmer, música, romántica, streaming">
+  <meta name="author" content="DJ Wilmer">
+  <meta property="og:title" content="DJ Wilmer Radio - En Vivo">
+  <meta property="og:description" content="La mejor radio online. Escucha y comparte con DJ Wilmer.">
+  <meta property="og:image" content="https://i.ibb.co/mhw9LGh/DJ-WILMER-PNG-ORIGINAL.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DJ Wilmer Radio - En Vivo">
+  <meta name="twitter:description" content="La mejor radio online con DJ Wilmer.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="https://i.ibb.co/mhw9LGh/DJ-WILMER-PNG-ORIGINAL.png">
+  <link rel="apple-touch-icon" href="https://i.ibb.co/mhw9LGh/DJ-WILMER-PNG-ORIGINAL.png">
+  <title>DJ Wilmer Radio - En Vivo</title>
+  <style>
+    :root {
+      --primary: #fa367f;
+      --primary-soft: #ff7aa8;
+      --primary-dark: #c41e5f;
+      --accent: #2b0a1a;
+      --gold: #FFD700;
+      --glow: 250,54,127;
+      --text: #fff;
+      --text-muted: rgba(255,255,255,0.75);
+      --bar-bg: rgba(20,6,14,0.72);
+      --card: rgba(24,8,17,0.55);
+    }
+    /* ====== TEMAS DE COLOR ====== */
+    body.theme-pink      { --primary:#fa367f; --primary-soft:#ff7aa8; --primary-dark:#c41e5f; --accent:#2b0a1a; --glow:250,54,127; }
+    body.theme-red       { --primary:#e53e3e; --primary-soft:#ff8a8a; --primary-dark:#b61111; --accent:#2a0505; --glow:229,62,62; }
+    body.theme-blue      { --primary:#3b82f6; --primary-soft:#7ab8ff; --primary-dark:#1e56c4; --accent:#06142e; --glow:59,130,246; }
+    body.theme-purple    { --primary:#a855f7; --primary-soft:#d3a8ff; --primary-dark:#7e22ce; --accent:#1d0630; --glow:168,85,247; }
+    body.theme-green     { --primary:#22c55e; --primary-soft:#6ee7a0; --primary-dark:#15803d; --accent:#052015; --glow:34,197,94; }
+    body.theme-papaya    { --primary:#ff8c1a; --primary-soft:#ffb25e; --primary-dark:#d96b00; --accent:#2b1602; --glow:255,140,26; }
+    body.theme-gold      { --primary:#f5b301; --primary-soft:#ffd95e; --primary-dark:#c28e00; --accent:#2b2102; --glow:245,179,1; }
+    body.theme-glass     { --primary:#25D366; --primary-soft:#6ee7b0; --primary-dark:#128C7E; --accent:#05312a; --glow:37,211,102; }
+    body.theme-glass { --card:rgba(255,255,255,0.16); --bar-bg:rgba(10,25,20,0.45); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      color: var(--text);
+      overflow: hidden;
+      min-height: 100dvh;
+      min-height: 100vh;
+    }
+
+    /* ====== FONDO CHICA LINDA CON MOVIMIENTO ====== */
+    .bg-wrap { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+    .bg-img {
+      position: absolute; inset: -12%;
+      background-image: url('https://i.ibb.co/6RcrxmX4/Wallpaper.jpg');
+      background-size: cover; background-position: center top;
+      animation: sexySway 14s ease-in-out infinite;
+      transform-origin: center;
+    }
+    /* Movimiento sensual: balanceo suave + zoom sutil */
+    @keyframes sexySway {
+      0%,100% { transform: scale(1) translateX(0) rotate(-1.2deg); }
+      25%     { transform: scale(1.08) translateX(-2%) translateY(-1%) rotate(0.8deg); }
+      50%     { transform: scale(1.12) translateX(2%) translateY(1.5%) rotate(1deg); }
+      75%     { transform: scale(1.06) translateX(-1.5%) translateY(-1%) rotate(-0.6deg); }
+    }
+    /* Capa secundaria que duplica el fondo con movimiento opuesto (efecto sensual extra) */
+    .bg-img2 {
+      position: absolute; inset: -20%;
+      background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover; background-position: 30% 15%;
+      opacity: 0.35; filter: saturate(1.4) brightness(1.1) blur(1px);
+      animation: sexySway2 18s ease-in-out infinite reverse;
+      transform-origin: center;
+      mix-blend-mode: screen;
+    }
+    @keyframes sexySway2 {
+      0%,100% { transform: scale(1.1) translateX(3%) rotate(1deg); }
+      50%     { transform: scale(1.2) translateX(-3%) translateY(2%) rotate(-1.2deg); }
+    }
+    .bg-overlay {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(250,54,127,0.15) 0%, rgba(10,3,7,0.5) 60%, rgba(5,1,3,0.82) 100%);
+      transition: background 0.5s;
+    }
+    .bg-vignette {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.5) 100%);
+    }
+    /* Corazones flotando arriba (efecto de movimiento romántico) */
+    .hearts { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+    .heart {
+      position: absolute; bottom: -8%;
+      font-size: 22px; opacity: 0; animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0) scale(0.6); opacity: 0; }
+      10%  { opacity: 0.7; }
+      50%  { transform: translateY(-45vh) rotate(20deg) scale(1); }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-95vh) rotate(-15deg) scale(0.4); opacity: 0; }
+    }
+    .sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+    .spark {
+      position: absolute; width: 4px; height: 4px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 8px 2px rgba(255,215,0,0.6);
+      animation: twinkle ease-in-out infinite;
+    }
+    @keyframes twinkle { 0%,100%{opacity:0;transform:scale(0.5)} 50%{opacity:1;transform:scale(1.4)} }
+
+    /* ====== CONTENIDO ====== */
+    .app { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; }
+
+    /* Header */
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: calc(12px + env(safe-area-inset-top)) 18px 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.35); }
+    .brand-name { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.5px; }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 3px;
+      background: rgba(255,215,0,0.16); color: var(--gold);
+      border: 1px solid rgba(255,215,0,0.4); padding: 2px 10px; border-radius: 20px;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 1px;
+    }
+    .live-dot { width: 7px; height: 7px; background: #ff2d2d; border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.4)} }
+    .header-actions { display: flex; gap: 10px; }
+
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.10); backdrop-filter: blur(8px); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; color: #fff; transition: 0.25s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-2px); }
+    .icon-btn svg { width: 20px; height: 20px; }
+
+    /* ====== PANEL DE TEMAS ====== */
+    .theme-panel {
+      position: fixed; top: 60px; right: 14px; width: 230px; z-index: 250;
+      background: rgba(12,6,10,0.94); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.15); border-radius: 18px;
+      padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      transform: translateY(-12px); opacity: 0; pointer-events: none; transition: 0.25s;
+    }
+    .theme-panel.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .theme-panel h3 { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+    .theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .theme-swatch {
+      width: 42px; height: 42px; border-radius: 12px; border: 3px solid rgba(255,255,255,0.15);
+      cursor: pointer; transition: 0.25s; position: relative;
+    }
+    .theme-swatch:hover { transform: scale(1.12); }
+    .theme-swatch.active { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,0.25); }
+    .theme-swatch.t-pink   { background: linear-gradient(135deg,#fa367f,#2b0a1a); }
+    .theme-swatch.t-red    { background: linear-gradient(135deg,#e53e3e,#2a0505); }
+    .theme-swatch.t-blue   { background: linear-gradient(135deg,#3b82f6,#06142e); }
+    .theme-swatch.t-purple { background: linear-gradient(135deg,#a855f7,#1d0630); }
+    .theme-swatch.t-green  { background: linear-gradient(135deg,#22c55e,#052015); }
+    .theme-swatch.t-papaya { background: linear-gradient(135deg,#ff8c1a,#2b1602); }
+    .theme-swatch.t-gold   { background: linear-gradient(135deg,#f5b301,#2b2102); }
+    .theme-swatch.t-glass  { background: linear-gradient(135deg,#25D366,#075E54); }
+    .swatch-label {
+      font-size: 0.55rem; text-align: center; margin-top: 5px; color: var(--text-muted);
+      grid-column: span 1;
+    }
+    .theme-swatch-wrap { text-align: center; }
+
+    /* ====== EFECTOS DE MOVIMIENTO ====== */
+    @keyframes cardFloat {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-10px); }
+    }
+    .play-main { animation: pulseGlow 2.4s ease-in-out infinite; }
+    @keyframes pulseGlow {
+      0%,100% { box-shadow: 0 8px 30px rgba(var(--glow),0.5); }
+      50%     { box-shadow: 0 8px 46px rgba(var(--glow),0.85); }
+    }
+
+    /* Main player centrado */
+    .main {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 16px; overflow: hidden;
+    }
+    .player-card {
+      width: 100%; max-width: 440px;
+      background: var(--card); backdrop-filter: blur(22px);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 28px;
+      padding: 30px 28px 26px; text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+      animation: cardFloat 5s ease-in-out infinite; will-change: transform;
+    }
+    /* Tema glass: tarjeta más transparente estilo WhatsApp */
+    body.theme-glass .player-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.35);
+      backdrop-filter: blur(30px) saturate(1.3);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+    body.theme-glass .ctrl-btn,
+    body.theme-glass .icon-btn,
+    body.theme-glass .bb-icon-btn {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .cover-wrap { position: relative; width: 172px; height: 172px; margin: 0 auto 18px; }
+    .cover-ring {
+      position: absolute; inset: -12px; border-radius: 50%;
+      border: 1px dashed rgba(255,215,0,0.5);
+      animation: spinSlow 14s linear infinite;
+    }
+    @keyframes spinSlow { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+    .cover {
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.9);
+      box-shadow: 0 0 0 8px rgba(var(--glow),0.35);
+    }
+    .cover-wrap.paused .cover-ring { animation-play-state: paused; }
+
+    /* ====== ECUALIZADOR Y BARRAS DE AUDIO ====== */
+    .eq-wrapper { margin-bottom: 12px; text-align: center; }
+    .eq-cap { font-size: 0.62rem; letter-spacing: 1.5px; color: var(--primary-soft); font-weight: 700; margin-bottom: 6px; }
+    .equalizer {
+      display: flex; align-items: flex-end; justify-content: center;
+      height: 42px; gap: 3px; padding: 0 6px;
+    }
+    .eq-bar {
+      width: 5px; border-radius: 3px;
+      background: linear-gradient(180deg, var(--primary-soft), var(--primary));
+      box-shadow: 0 0 6px rgba(var(--glow),0.5);
+      height: 20px; transition: height 0.08s linear;
+    }
+    .eq-bar.static { animation: eqB 0.9s ease-in-out infinite; }
+    .eq-bar.visual {
+      height: 6px;
+      /* altura controlada por JS */
+    }
+    .eq-bar:nth-child(1){animation-delay:0s}
+    .eq-bar:nth-child(2){animation-delay:0.12s}
+    .eq-bar:nth-child(3){animation-delay:0.24s}
+    .eq-bar:nth-child(4){animation-delay:0.08s}
+    .eq-bar:nth-child(5){animation-delay:0.3s}
+    .eq-bar:nth-child(6){animation-delay:0.18s}
+    .eq-bar:nth-child(7){animation-delay:0.05s}
+    .eq-bar:nth-child(8){animation-delay:0.22s}
+    .eq-bar:nth-child(9){animation-delay:0.14s}
+    .eq-bar:nth-child(10){animation-delay:0.27s}
+    .eq-bar:nth-child(11){animation-delay:0.1s}
+    .eq-bar:nth-child(12){animation-delay:0.2s}
+    .eq-bar:nth-child(13){animation-delay:0.06s}
+    .eq-bar:nth-child(14){animation-delay:0.25s}
+    .eq-bar:nth-child(15){animation-delay:0.16s}
+    .eq-bar:nth-child(16){animation-delay:0.02s}
+    .eq-bar:nth-child(17){animation-delay:0.3s}
+    .eq-bar:nth-child(18){animation-delay:0.12s}
+    @keyframes eqB { 0%,100%{transform:scaleY(0.4)} 50%{transform:scaleY(1)} }
+    .eq-paused .eq-bar.static { animation-play-state: paused; }
+    .eq-paused .eq-bar.visual { height: 6px !important; }
+
+    .track-title {
+      font-size: 1.25rem; font-weight: 800; margin-bottom: 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .track-artist { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; }
+    .live-line {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; color: var(--primary-soft);
+    }
+    .live-line .bar { width: 26px; height: 2px; background: var(--primary-soft); }
+    .live-line .bar.off { background: transparent; }
+
+    /* Controles */
+    .controls { display: flex; align-items: center; justify-content: center; gap: 26px; }
+    .ctrl-btn {
+      width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.10); backdrop-filter: blur(6px); color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: 0.25s;
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,0.25); transform: scale(1.06); }
+    .ctrl-btn svg { width: 24px; height: 24px; }
+    .play-main {
+      width: 82px; height: 82px; border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 30px rgba(var(--glow),0.6); transition: 0.25s;
+    }
+    .play-main:hover { transform: scale(1.08); box-shadow: 0 10px 40px rgba(var(--glow),0.8); }
+    .play-main.playing { background: linear-gradient(135deg, var(--accent), #1a1138); }
+    .play-main svg { width: 34px; height: 34px; }
+
+    .volume { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 22px; }
+    .vol-slider {
+      -webkit-appearance: none; appearance: none; width: 140px; height: 5px; border-radius: 5px;
+      background: rgba(255,255,255,0.25); outline: none;
+    }
+    .vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--gold); cursor: pointer; box-shadow: 0 0 8px rgba(255,215,0,0.6);
+    }
+    .vol-slider::-moz-range-thumb { width: 16px; height: 16px; border: none; border-radius: 50%; background: var(--gold); cursor: pointer; }
+
+    .social { display: flex; justify-content: center; gap: 14px; margin-top: 22px; flex-wrap: wrap; }
+    .social a {
+      width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center;
+      transition: 0.25s; text-decoration: none;
+    }
+    .social a:hover { background: rgba(255,215,0,0.25); transform: translateY(-3px); border-color: var(--gold); }
+    .social a img { width: 20px; height: 20px; object-fit: contain; }
+
+    /* ====== BARRA PLAYER INFERIOR (como romantica103fm) ====== */
+    .bottom-bar {
+      margin: 0 14px calc(12px + env(safe-area-inset-bottom));
+      background: var(--bar-bg); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 18px;
+      padding: 12px 16px;
+      display: flex; align-items: center; gap: 14px;
+      box-shadow: 0 -6px 30px rgba(0,0,0,0.45);
+    }
+    .bb-cover { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.2); }
+    .bb-toggle {
+      width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff;
+      display: flex; align-items: center; justify-content: center; transition: 0.25s;
+    }
+    .bb-toggle.playing { background: linear-gradient(135deg, var(--accent), #1a1138); }
+    .bb-toggle svg { width: 20px; height: 20px; }
+    .bb-texts { flex: 1; min-width: 0; }
+    .bb-label { display: flex; align-items: center; gap: 8px; font-size: 0.62rem; letter-spacing: 1.5px; font-weight: 700; color: var(--primary-soft); }
+    .bb-live { background: #ff2d2d; color: #fff; padding: 1px 8px; border-radius: 10px; font-size: 0.6rem; animation: pulse 2s infinite; }
+    .bb-marquee { overflow: hidden; margin-top: 3px; }
+    .bb-marquee p { white-space: nowrap; font-size: 0.85rem; font-weight: 600; animation: marquee 8s linear infinite; }
+    @keyframes marquee { 0%{transform:translateX(100%)} 100%{transform:translateX(-100%)} }
+    .bb-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .bb-icon-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: none; cursor: pointer;
+      background: rgba(255,255,255,0.12); color: #fff;
+      display: flex; align-items: center; justify-content: center; transition: 0.2s;
+    }
+    .bb-icon-btn:hover { background: rgba(255,255,255,0.25); }
+    .bb-icon-btn svg { width: 18px; height: 18px; }
+    .bb-vol { -webkit-appearance: none; appearance: none; width: 70px; height: 4px; border-radius: 4px;
+      background: rgba(255,255,255,0.25); outline: none; }
+    .bb-vol::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%; background: var(--gold); cursor: pointer; }
+
+    /* Toast / notificacion */
+    .toast { 
+      position: fixed; left: 50%; transform: translateX(-50%) translateY(20px); bottom: 130px; z-index: 300;
+      background: rgba(0,0,0,0.85); color: #fff; padding: 10px 18px; border-radius: 30px;
+      font-size: 0.8rem; opacity: 0; pointer-events: none; transition: 0.3s; text-align: center; max-width: 88vw;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ====== BOTONES FLOTANTES WHATSAPP ====== */
+    .float-wa {
+      position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom));
+      width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg,#25D366,#128C7E); color: #fff;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.5); z-index: 280; transition: 0.25s;
+    }
+    .float-wa:hover { transform: scale(1.1); }
+    .float-wa svg { width: 30px; height: 30px; }
+    .float-wa.request {
+      right: 16px; bottom: calc(170px + env(safe-area-inset-bottom));
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      box-shadow: 0 8px 24px rgba(var(--glow),0.5);
+    }
+    .float-wa.request svg { width: 26px; height: 26px; }
+
+    /* ====== MODAL PEDIDO DE CANCIÓN ====== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 400; display: none;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto;
+      background: var(--card); backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 24px;
+      padding: 24px; color: var(--text); animation: cardFloat 4s ease-in-out infinite;
+    }
+    body.theme-glass .modal {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .modal h3 { font-size: 1.1rem; margin-bottom: 4px; color: var(--primary-soft); text-align: center; }
+    .modal p.desc { font-size: 0.78rem; color: var(--text-muted); text-align: center; margin-bottom: 18px; }
+    .modal .field { margin-bottom: 14px; }
+    .modal label { display: block; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 6px; letter-spacing: 0.5px; }
+    .modal input, .modal textarea {
+      width: 100%; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 12px;
+      padding: 11px 14px; color: var(--text); font-size: 0.92rem; outline: none;
+      font-family: inherit;
+    }
+    body.theme-glass .modal input, body.theme-glass .modal textarea { background: rgba(255,255,255,0.16); }
+    .modal input:focus, .modal textarea:focus { border-color: var(--primary); }
+    .modal textarea { resize: vertical; min-height: 60px; }
+    .modal .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+    .modal .mbtn {
+      flex: 1; padding: 12px; border: none; border-radius: 12px; cursor: pointer;
+      font-size: 0.92rem; font-weight: 700; transition: 0.25s;
+    }
+    .modal .mbtn.cancel { background: rgba(255,255,255,0.1); color: var(--text); }
+    .modal .mbtn.cancel:hover { background: rgba(255,255,255,0.2); }
+    .modal .mbtn.send {
+      background: linear-gradient(135deg,#25D366,#128C7E); color: #fff;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .modal .mbtn.send:hover { transform: translateY(-2px); }
+    .modal .mbtn.send svg { width: 20px; height: 20px; }
+    .modal .err { color: #ff5c5c; font-size: 0.75rem; margin-top: 10px; text-align: center; display: none; }
+
+    /* ====== BARRAS DE AUDIO (mini) en barra inferior ====== */
+    .bb-visualizer { display: flex; align-items: flex-end; gap: 2px; height: 16px; }
+    .bb-visualizer span { width: 3px; background: var(--primary-soft); border-radius: 2px; transition: height 0.1s linear; }
+    .bb-visualizer span:nth-child(1){height:6px}
+    .bb-visualizer span:nth-child(2){height:12px}
+    .bb-visualizer span:nth-child(3){height:8px}
+    .bb-visualizer span:nth-child(4){height:14px}
+    .bb-visualizer span:nth-child(5){height:9px}
+    .bb-visualizer span:nth-child(6){height:13px}
+    .bb-visualizer span:nth-child(7){height:7px}
+    .bb-visualizer span:nth-child(8){height:10px}
+    .bb-visualizer.paused span { height: 4px !important; }
+
+    /* ====== TAMAÑO CONSISTENTE MÓVIL Y PC (centrado) ====== */
+    /* El player mantiene el MISMO tamaño en móvil y en PC */
+    .bottom-bar { max-width: 720px; margin-left: auto; margin-right: auto; width: calc(100% - 28px); }
+
+    /* Pantallas grandes: lo dejamos TODO centrado y del mismo tamaño */
+    @media (min-width: 768px) {
+      .header { max-width: 720px; margin-left: auto; margin-right: auto; }
+      .bottom-bar { margin-top: 0; }
+      .main { padding: 20px; }
+    }
+    @media (min-width: 1024px) {
+      .main { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-wrap">
+    <div class="bg-img"></div>
+    <div class="bg-img2"></div>
+    <div class="bg-overlay"></div>
+    <div class="bg-vignette"></div>
+    <div class="hearts" id="hearts"></div>
+    <div class="sparkles" id="sparkles"></div>
+  </div>
+
+  <!-- PANEL DE TEMAS -->
+  <div class="theme-panel" id="themePanel">
+    <h3>Tema de color</h3>
+    <div class="theme-grid" id="themeGrid">
+      <div class="theme-swatch-wrap">
+        <button class="theme-swatch t-pink" data-theme="pink" title="Rosa"></button>
+        <div class="swatch-label">Rosa</div>
+      </div>
+      <div class="theme-swatch-wrap">
+        <button class="theme-swatch t-red" data-theme="red" title="Rojo"></button>
+        <div class="swatch-label">Rojo</div>
+      </div>
+      <div class="theme-swatch-wrap">
+        <button class="theme-swatch t-blue" data-theme="blue" title="Azul"></button>
+        <div class="swatch-label">Azul</div>
+      </div>
+      <div class="theme-swatch-wrap">
+        <button class="theme-swatch t-purple" data-theme="purple" title="Morada"></button>
+        <div class="swatch-label">Morada</div>
+      </div>
+      <div class="theme-swatch-wrap">
+        <button class="theme-swatch t-green" data-theme="green" title="Verde"></button>
+        <div class="swatch-label">Verde</div>
+      </div>
+      <div class="theme-swatch-wrap">
+        <button class="theme-swatch t-papaya" data-theme="papaya" title="Papaya"></button>
+        <div class="swatch-label">Papaya</div>
+      </div>
+      <div class="theme-swatch-wrap">
+        <button class="theme-swatch t-gold" data-theme="gold" title="Naranja"></button>
+        <div class="swatch-label">Naranja </div>
+      </div>
+      <div class="theme-swatch-wrap">
+        <button class="theme-swatch t-glass" data-theme="glass" title="WhatsApp (glass)"></button>
+        <div class="swatch-label">WhatsApp</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand">
+        <img class="brand-logo" src="https://i.ibb.co/mhw9LGh/DJ-WILMER-PNG-ORIGINAL.png" alt="DJ Wilmer">
+        <div>
+          <div class="brand-name">DJ WILMER</div>
+          <div class="live-badge"><span class="live-dot"></span>EN VIVO</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnTheme" title="Cambiar tema de color" aria-label="Temas">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        </button>
+        <button class="icon-btn" id="btnShare" title="Compartir" aria-label="Compartir">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+        </button>
+        <button class="icon-btn" id="btnPopup" title="Abrir en ventana aparte (popup)" aria-label="Popup">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- PLAYER PRINCIPAL -->
+    <main class="main">
+      <div class="player-card">
+        <div class="cover-wrap" id="coverWrap">
+          <div class="cover-ring"></div>
+          <img class="cover" id="coverImg" src="https://i.ibb.co/mhw9LGh/DJ-WILMER-PNG-ORIGINAL.png" alt="DJ Wilmer">
+        </div>
+
+        <div class="live-line">
+          <span class="bar"></span> EN VIVO · Sonando Todo los Exitos  <span class="bar ON"></span>
+        </div>
+
+        <div class="eq-wrapper">
+          <div class="eq-cap">♫ ECUALIZADOR EN VIVO</div>
+          <div class="equalizer" id="equalizer"></div>
+        </div>
+
+        <div class="track-title" id="trackTitle">Conectando...</div>
+        <div class="track-artist" id="trackArtist">DJ Wilmer Radio</div>
+
+        <div class="controls">
+          <button class="ctrl-btn" id="btnRewind" title="Reiniciar" aria-label="Reiniciar">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          </button>
+          <button class="play-main" id="playBtn" aria-label="Reproducir o pausar">
+            <svg viewBox="0 0 24 24" fill="currentColor" id="iconPlay"><polygon points="8,5 19,12 8,19 8,5"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" id="iconPause" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <button class="ctrl-btn" id="btnShare2" title="Compartir" aria-label="Compartir">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+          </button>
+        </div>
+
+        <div class="volume">
+          <button class="bb-icon-btn" id="btnMute" title="Silenciar" aria-label="Silenciar">
+            <svg viewBox="0 0 24 24" fill="currentColor" id="iconVol"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" id="iconMute" style="display:none"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+          </button>
+          <input type="range" class="vol-slider" id="volSlider" min="0" max="1" step="0.01" value="1" aria-label="Volumen">
+        </div>
+
+        <div class="social">
+          <a href="https://web.facebook.com/DJCHOCHOBARWILMER" target="_blank" rel="noopener" title="Facebook">
+            <img src="https://i.postimg.cc/JtS4C0pk/facebook.png" alt="Facebook">
+          </a>
+          <a href="https://www.instagram.com/wilmerdelgadocieza/" target="_blank" rel="noopener" title="Instagram">
+            <img src="https://i.postimg.cc/4YQJc5s6/instagram.png" alt="Instagram">
+          </a>
+          <a href="https://www.tiktok.com/@djchochobarwilmer" target="_blank" rel="noopener" title="TikTok">
+            <img src="https://i.postimg.cc/cvSx6jy1/tiktok.png" alt="TikTok">
+          </a>
+          <a href="https://wa.me/51980634177" target="_blank" rel="noopener" title="WhatsApp">
+            <img src="https://i.postimg.cc/B8h4Yn8t/whatsapp.png" alt="WhatsApp">
+          </a>
+          <a href="https://wilmerdelgadocieza.blogspot.com/" target="_blank" rel="noopener" title="YouTube">
+            <img src="https://i.postimg.cc/B8ZJBKnd/youtube.png" alt="YouTube">
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- BARRA PLAYER INFERIOR (estilo romantica103fm) -->
+    <footer class="bottom-bar">
+      <img class="bb-cover" id="bbCover" src="https://i.ibb.co/mhw9LGh/DJ-WILMER-PNG-ORIGINAL.png" alt="">
+      <button class="bb-toggle" id="bbToggle" aria-label="Reproducir o pausar">
+        <svg viewBox="0 0 24 24" fill="currentColor" id="bbIconPlay"><polygon points="8,5 19,12 8,19 8,5"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" id="bbIconPause" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      </button>
+      <div class="bb-texts">
+        <div class="bb-label"><span class="bb-live">EN VIVO</span> DJ WILMER RADIO</div>
+        <div class="bb-marquee"><p id="bbTitle">DJ Wilmer Radio · Desde Luya Amazonas </p></div>
+      </div>
+      <div class="bb-right">
+        <div class="bb-visualizer" id="bbViz"></div>
+        <button class="bb-icon-btn" id="btnMute2" title="Silenciar" aria-label="Silenciar">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+        </button>
+        <input type="range" class="bb-vol" id="bbVol" min="0" max="1" step="0.01" value="1" aria-label="Volumen">
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- BOTONES FLOTANTES WHATSAPP -->
+  <button class="float-wa request" id="btnRequest" aria-label="Pide tu canción" title="Pide tu canción">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 1.7.47 3.29 1.29 4.65L3 21l4.44-1.22C8.79 20.6 10.35 21 12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm3.21 12.77c-.16.45-1.6.78-2.3.79-.7.01-1.3-.16-1.95-.41-.82-.32-1.51-.73-2.14-1.29-2.13-1.9-3.45-4.5-3.63-4.72-.18-.22-1.2-1.59-1.2-3.04 0-1.45.74-2.06 1.05-2.26.3-.2.65-.24.87-.24.22 0 .44 0 .63.01.2.01.47-.08.73.56.27.66.91 2.25.99 2.41.08.16.14.36.03.58-.11.22-.16.35-.32.54-.16.19-.34.43-.49.57-.16.16-.33.34-.14.66.19.33.84 1.39 1.81 2.25 1.25 1.11 2.3 1.46 2.63 1.62.33.16.52.14.71-.08.19-.22.82-.96 1.04-1.29.22-.33.44-.27.73-.16.3.11 1.88.89 2.2 1.05.33.16.54.24.62.38.08.14.08.79-.07 1.54z"/></svg>
+  </button>
+  <button class="float-wa" id="btnChatWA" aria-label="Chat por WhatsApp" title="Chat directo a WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 3.87 1.98 7.29 5 9.29V22l4.2-2.29c.26.05.53.08.8.08 5.52 0 10-4.48 10-10S17.52 2 12 2zm5.5 14.2c-.23.65-1.34 1.24-1.86 1.29-.49.05-.98.24-3.3-.68-2.79-1.1-4.55-3.96-4.69-4.15-.14-.18-1.12-1.5-1.12-2.86 0-1.36.71-2.02.96-2.3.25-.28.55-.35.73-.35.18 0 .37 0 .53.01.17.01.4-.07.62.47.23.57.78 1.97.85 2.11.07.14.12.31.02.5-.1.19-.15.3-.29.47-.14.16-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.72 1.19 1.54 1.92 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.16-.19.68-.8.87-1.07.19-.28.37-.23.63-.14.26.09 1.64.78 1.92.92.28.14.47.21.54.33.07.11.07.65-.16 1.3z"/></svg>
+  </button>
+
+  <!-- MODAL PEDIDO DE CANCIÓN -->
+  <div class="modal-backdrop" id="requestModal">
+    <div class="modal">
+      <h3>🎵 Pide tu canción</h3>
+      <p class="desc">Escríbenos tu pedido y la ponemos al aire por WhatsApp.</p>
+      <form id="requestForm">
+        <div class="field">
+          <label for="reqName">Tu nombre</label>
+          <input type="text" id="reqName" placeholder="¿Quién saluda?">
+        </div>
+        <div class="field">
+          <label for="reqSong">Canción y artista *</label>
+          <input type="text" id="reqSong" placeholder="Ej: Darío Gómez — Nadie es eterno" required>
+        </div>
+        <div class="field">
+          <label for="reqMsg">Dedicatoria (opcional)</label>
+          <textarea id="reqMsg" rows="2" placeholder="Un saludo para…"></textarea>
+        </div>
+        <p class="err" id="reqErr">Escribe al menos el nombre de la canción.</p>
+        <div class="modal-actions">
+          <button type="button" class="mbtn cancel" id="reqCancel">Cancelar</button>
+          <button type="submit" class="mbtn send">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5L21 12 3 3.5 3 10l12 2-12 2z"/></svg>
+            Enviar por WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- AUDIO -->
+  <audio id="radioAudio" preload="none"src="https://icecast.crispro941.cl/8006/stream"></audio>
+
+  <script>
+    // ===== PWA =====
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    }
+
+    // ===== TEMAS DE COLOR =====
+    var THEME_COLORS = {
+      pink:'#fa367f', red:'#e53e3e', blue:'#3b82f6', purple:'#a855f7',
+      green:'#22c55e', papaya:'#ff8c1a', gold:'#f5b301', glass:'#25D366'
+    };
+    var savedTheme = localStorage.getItem('djwilmer-theme') || 'pink';
+    function setTheme(t) {
+      document.body.className = 'theme-' + t;
+      localStorage.setItem('djwilmer-theme', t);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = THEME_COLORS[t] || '#fa367f';
+      document.querySelectorAll('.theme-swatch').forEach(function(s){
+        s.classList.toggle('active', s.getAttribute('data-theme') === t);
+      });
+    }
+    document.getElementById('btnTheme').addEventListener('click', function(e){
+      e.stopPropagation();
+      document.getElementById('themePanel').classList.toggle('open');
+    });
+    document.getElementById('themeGrid').addEventListener('click', function(e){
+      var sw = e.target.closest('.theme-swatch');
+      if (sw) { setTheme(sw.getAttribute('data-theme')); }
+    });
+    document.addEventListener('click', function(e){
+      if (!e.target.closest('.theme-panel') && !e.target.closest('#btnTheme')) {
+        document.getElementById('themePanel').classList.remove('open');
+      }
+    });
+    setTheme(savedTheme);
+
+    // ===== CORAZONES FLOTANDO =====
+    var HEART_EMOJIS = ['💖','💗','💕','💘','💋','❤️','💜','💛'];
+    var heartsBox = document.getElementById('hearts');
+    function makeHearts() {
+      heartsBox.innerHTML = '';
+      for (var i = 0; i < 14; i++) {
+        var h = document.createElement('span');
+        h.className = 'heart';
+        h.textContent = HEART_EMOJIS[Math.floor(Math.random() * HEART_EMOJIS.length)];
+        h.style.left = (Math.random() * 100) + '%';
+        h.style.fontSize = (16 + Math.random() * 18) + 'px';
+        h.style.animationDuration = (8 + Math.random() * 8) + 's';
+        h.style.animationDelay = (Math.random() * 8) + 's';
+        heartsBox.appendChild(h);
+      }
+    }
+    makeHearts();
+
+    // ===== DESTELLOS / SPARKLES =====
+    var sparklesBox = document.getElementById('sparkles');
+    for (var s = 0; s < 22; s++) {
+      var sp = document.createElement('span');
+      sp.className = 'spark';
+      sp.style.left = (Math.random() * 100) + '%';
+      sp.style.top = (Math.random() * 100) + '%';
+      sp.style.animationDuration = (1.8 + Math.random() * 2.5) + 's';
+      sp.style.animationDelay = (Math.random() * 3) + 's';
+      sparklesBox.appendChild(sp);
+    }
+
+    // ===== Elementos =====
+    var audio = document.getElementById('radioAudio');
+    var playBtn = document.getElementById('playBtn');
+    var iconPlay = document.getElementById('iconPlay');
+    var iconPause = document.getElementById('iconPause');
+    var bbToggle = document.getElementById('bbToggle');
+    var bbIconPlay = document.getElementById('bbIconPlay');
+    var bbIconPause = document.getElementById('bbIconPause');
+    var equalizer = document.getElementById('equalizer');
+    var coverWrap = document.getElementById('coverWrap');
+    var volSlider = document.getElementById('volSlider');
+    var bbVol = document.getElementById('bbVol');
+    var toast = document.getElementById('toast');
+    var isPlaying = false;
+
+    // ===== ECUALIZADOR + BARRAS DE AUDIO (Web Audio API) =====
+    var NUM_BARS = 18;
+    var eqBars = [];
+    var vizBars = [];
+    var analyser = null;
+    var eqRunning = false;
+
+    // Construir barras del ecualizador
+    for (var i = 0; i < NUM_BARS; i++) {
+      var bar = document.createElement('div');
+      bar.className = 'eq-bar static';
+      equalizer.appendChild(bar);
+      eqBars.push(bar);
+    }
+    // Construir mini visualizador de la barra inferior
+    var bbViz = document.getElementById('bbViz');
+    for (var j = 0; j < 8; j++) {
+      var vb = document.createElement('span');
+      bbViz.appendChild(vb);
+      vizBars.push(vb);
+    }
+
+    // Conectar AnalyserNode al audio para que las barras bailen con la música
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) {
+        var actx = new Ctx();
+        var src = actx.createMediaElementSource(audio);
+        analyser = actx.createAnalyser();
+        analyser.fftSize = 256;
+        var freq = new Uint8Array(analyser.frequencyBinCount);
+        src.connect(analyser);
+        analyser.connect(actx.destination);
+
+        eqBars.forEach(function(b){ b.classList.remove('static'); b.classList.add('visual'); });
+
+        function draw() {
+          if (!eqRunning) return;
+          analyser.getByteFrequencyData(freq);
+          var total = 0;
+          for (var k = 0; k < freq.length; k++) total += freq[k];
+          var avg = total / freq.length; // 0..255
+
+          // Ecualizador principal
+          for (var n = 0; n < eqBars.length; n++) {
+            var idx = Math.floor(n / eqBars.length * (freq.length * 0.5));
+            var val = freq[idx] / 255;
+            eqBars[n].style.height = (4 + val * 36) + 'px';
+          }
+          // Mini visualizador
+          for (var m = 0; m < vizBars.length; m++) {
+            var v = Math.random() * (avg / 150) + (avg / 255);
+            vizBars[m].style.height = Math.max(4, Math.min(18, v * 20)) + 'px';
+          }
+          requestAnimationFrame(draw);
+        }
+        // Reanudar contexto al reproducir (navegadores lo bloquean hasta un gesto)
+        audio.addEventListener('play', function(){
+          if (actx.state === 'suspended') actx.resume();
+          eqRunning = true;
+          draw();
+        });
+        audio.addEventListener('pause', function(){ eqRunning = false; });
+        audio.play().then(function(){ eqRunning = true; draw(); }).catch(function(){});
+      } else {
+        throw 'no-audio-ctx';
+      }
+    } catch (e) {
+      // Sin Web Audio API: se mantienen las barras animadas por CSS
+      eqBars.forEach(function(b){ b.classList.add('static'); });
+    }
+
+    // ===== Play / Pause =====
+    function togglePlay() {
+      if (isPlaying) { audio.pause(); }
+      else {
+        var p = audio.play();
+        if (p) p.catch(function(){ showToast('No se pudo conectar con la radio.'); });
+      }
+    }
+    function setPlaying(state) {
+      isPlaying = state;
+      playBtn.classList.toggle('playing', state);
+      bbToggle.classList.toggle('playing', state);
+      iconPlay.style.display = state ? 'none' : 'block';
+      iconPause.style.display = state ? 'block' : 'none';
+      bbIconPlay.style.display = state ? 'none' : 'block';
+      bbIconPause.style.display = state ? 'block' : 'none';
+      equalizer.classList.toggle('eq-paused', !state);
+      coverWrap.classList.toggle('paused', !state);
+      var bbV = document.getElementById('bbViz');
+      if (bbV) bbV.classList.toggle('paused', !state);
+    }
+    playBtn.addEventListener('click', togglePlay);
+    bbToggle.addEventListener('click', togglePlay);
+    audio.addEventListener('play', function(){ setPlaying(true); });
+    audio.addEventListener('pause', function(){ setPlaying(false); });
+    audio.addEventListener('error', function(){
+      document.getElementById('trackTitle').textContent = 'Radio sin conexión';
+      showToast('Error de conexión con la radio.');
+    });
+
+    // ===== Volumen =====
+    function syncVol(val) {
+      audio.volume = val;
+      volSlider.value = val;
+      bbVol.value = val;
+    }
+    volSlider.addEventListener('input', function(){ syncVol(volSlider.value); });
+    bbVol.addEventListener('input', function(){ syncVol(bbVol.value); });
+
+    // ===== Mute =====
+    function toggleMute() {
+      audio.muted = !audio.muted;
+      var volIcon = document.getElementById('iconVol');
+      var mutIcon = document.getElementById('iconMute');
+      volIcon.style.display = audio.muted ? 'none' : 'block';
+      mutIcon.style.display = audio.muted ? 'block' : 'none';
+    }
+    document.getElementById('btnMute').addEventListener('click', toggleMute);
+    document.getElementById('btnMute2').addEventListener('click', toggleMute);
+
+    // ===== Reiniciar (rewind) =====
+    document.getElementById('btnRewind').addEventListener('click', function(){
+      audio.currentTime = 0;
+      setPlaying(true);
+      audio.play().catch(function(){});
+    });
+
+    // ===== Compartir =====
+    function shareRadio() {
+      if (navigator.share) {
+        navigator.share({ title:'DJ Wilmer Radio', text:'Escucha DJ Wilmer en vivo!', url:window.location.href })
+          .catch(function(){});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).then(function(){ showToast('Link copiado al portapapeles.'); });
+      } else {
+        showToast(window.location.href);
+      }
+    }
+    document.getElementById('btnShare').addEventListener('click', shareRadio);
+    document.getElementById('btnShare2').addEventListener('click', shareRadio);
+
+    // ===== Popup (ventana aparte, estilo romantica) =====
+    document.getElementById('btnPopup').addEventListener('click', function(){
+      window.open(window.location.href, 'DJWilmerPopup', 'width=420,height=620');
+    });
+
+    // ===== CHAT DIRECTO A WHATSAPP =====
+    var WA_NUMBER = '51980634177';
+    document.getElementById('btnChatWA').addEventListener('click', function(){
+      var msg = 'Hola DJ Wilmer! Estoy escuchando la radio en vivo 🎧';
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+    });
+
+    // ===== PEDIDO DE CANCIONES (WhatsApp) =====
+    var requestModal = document.getElementById('requestModal');
+    document.getElementById('btnRequest').addEventListener('click', function(){
+      requestModal.classList.add('open');
+      document.getElementById('reqErr').style.display = 'none';
+    });
+    document.getElementById('reqCancel').addEventListener('click', function(){
+      requestModal.classList.remove('open');
+    });
+    requestModal.addEventListener('click', function(e){
+      if (e.target === requestModal) requestModal.classList.remove('open');
+    });
+    document.getElementById('requestForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var song = document.getElementById('reqSong').value.trim();
+      if (!song) {
+        document.getElementById('reqErr').style.display = 'block';
+        return;
+      }
+      var name = document.getElementById('reqName').value.trim();
+      var msg = document.getElementById('reqMsg').value.trim();
+      var text = '🎵 *PEDIDO DE CANCIÓN* 🎵\n\n'
+        + '👤 Nombre: ' + (name || 'Anónimo') + '\n'
+        + '🎶 Canción: ' + song;
+      if (msg) text += '\n💬 Dedicatoria: ' + msg;
+      text += '\n\n📻 Desde la app de DJ Wilmer Radio';
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text), '_blank');
+      requestModal.classList.remove('open');
+      document.getElementById('requestForm').reset();
+    });
+
+    // ===== Metadatos en vivo =====
+    var TITLE_DEFAULT = 'LA MEJOR MUSICA VARRIADO';
+    function setTitle(title, artist) {
+      document.getElementById('trackTitle').textContent = title || TITLE_DEFAULT;
+      document.getElementById('trackArtist').textContent = artist || 'DJ Wilmer Radio';
+      document.getElementById('bbTitle').textContent = 'DJ Wilmer Radio · ' + (title || TITLE_DEFAULT);
+    }
+    function fetchMetadata() {
+      fetch('https://icecast.crispro941.cl/cp/get_info.php?p=8006')
+        .then(function(r){ return r.text(); })
+        .then(function(text){
+          var json = null;
+          try { json = JSON.parse(text); } catch(e){}
+          if (!json && text.indexOf('\n') !== -1) {
+            try { json = JSON.parse(text.split('\n')[0]); } catch(e){}
+          }
+          if (json) {
+            var title = json.now_playing ? json.now_playing.title
+                        : (json.streamTitle || json.title || json.song || null);
+            var artist = json.now_playing ? json.now_playing.artist
+                        : (json.artist || null);
+            setTitle(title, artist);
+          }
+        })
+        .catch(function(){ setTitle(null, null); });
+    }
+    fetchMetadata();
+    setInterval(fetchMetadata, 15000);
+
+    // ===== Toast =====
+    var toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2500);
+    }
+
+    // ===== Intento de autoplay =====
+    audio.play().then(function(){ setPlaying(true); }).catch(function(){});
+
+    // ===== Teclas (PC): espacio = play/pause =====
+    document.addEventListener('keydown', function(e){
+      if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+    });
+  </script>
+</body>
+</html>

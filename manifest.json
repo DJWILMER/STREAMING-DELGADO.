@@ -1,0 +1,17 @@
+{
+  "name": "DJ Wilmer Radio - En Vivo",
+  "short_name": "DJ Wilmer",
+  "description": "Escucha DJ Wilmer en vivo. La mejor música romántica. PWA para móvil y PC.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#16060d",
+  "theme_color": "#fa367f",
+  "orientation": "any",
+  "lang": "es",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    { "src": "https://i.ibb.co/mhw9LGh/DJ-WILMER-PNG-ORIGINAL.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "https://i.ibb.co/mhw9LGh/DJ-WILMER-PNG-ORIGINAL.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
