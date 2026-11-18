@@ -650,7 +650,7 @@
   <div class="toast" id="toast"></div>
 
   <!-- AUDIO -->
-  <audio id="radioAudio" preload="none"src=" https://stream.zeno.fm/zzrxpmz2mv8uv "></audio>
+  <audio id="radioAudio" preload="none"src="https://stream.zeno.fm/zzrxpmz2mv8uv"></audio>
 
   <script>
     // ===== PWA =====
@@ -927,7 +927,7 @@
       document.getElementById('bbTitle').textContent = 'DJ Wilmer Radio · ' + (title || TITLE_DEFAULT);
     }
     function fetchMetadata() {
-      fetch('https://icecast.crispro941.cl/cp/get_info.php?p=8006')
+      fetch('https://api.zeno.fm/mounts/metadata/subscribe/zzrxpmz2mv8uv')
         .then(function(r){ return r.text(); })
         .then(function(text){
           var json = null;
